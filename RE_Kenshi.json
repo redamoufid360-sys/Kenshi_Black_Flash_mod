@@ -1,0 +1,8 @@
+{
+    "Plugins": [
+        "Black_Flash.dll"
+    ],
+    "SoundBanks": [
+        "$(modroot \"Black_Flash\")/MartialCrits.bnk"
+    ]
+}

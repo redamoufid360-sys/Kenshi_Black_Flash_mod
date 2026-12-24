@@ -1,0 +1,147 @@
+// Black Flash arcs: same lightning texture as kenshi_lightning,
+// but it DARKENS the scene instead of brightening it.
+// Bright parts of the bolt texture -> black on screen; black background -> invisible.
+material crit_black_lightning
+{
+	technique
+	{
+		pass
+		{
+			vertex_program_ref Basic_Coloured_Texture_VP {}
+			// colour 5 5 5 = boost the texture so every channel maxes out -> pure black, no teal tint
+			// (same trick Kenshi's Lightning_Bolt materials use). Lower to 2 2 2 1 if arcs get too fat.
+			fragment_program_ref Basic_Texture_FP { param_named colour float4 5 5 5 1 }
+
+			lighting off
+			scene_blend zero one_minus_src_colour
+			depth_write off
+
+			texture_unit lightning.dds
+			{
+				texture_alias lightning.dds
+				texture lightning.dds
+			}
+		}
+	}
+}
+
+// Same black effect, using the Lightning_Bolt textures you found (test if the arcs look tinted).
+material crit_black_bolt
+{
+	technique
+	{
+		pass
+		{
+			vertex_program_ref Basic_Coloured_Texture_VP {}
+			fragment_program_ref Basic_Texture_FP {}
+
+			lighting off
+			scene_blend zero one_minus_src_colour
+			depth_check on
+			depth_write off
+
+			texture_unit Lightning_Bolt.png
+			{
+				texture_alias Lightning_Bolt.png
+				texture Lightning_Bolt.png
+				tex_address_mode clamp
+			}
+		}
+	}
+}
+
+material crit_black_bolt2
+{
+	technique
+	{
+		pass
+		{
+			vertex_program_ref Basic_Coloured_Texture_VP {}
+			fragment_program_ref Basic_Texture_FP {}
+
+			lighting off
+			scene_blend zero one_minus_src_colour
+			depth_check on
+			depth_write off
+
+			texture_unit Lightning_Bolt2.png
+			{
+				texture_alias Lightning_Bolt2.png
+				texture Lightning_Bolt2.png
+				tex_address_mode clamp
+			}
+		}
+	}
+}
+
+// Pure neutral grey streak texture (crit_black_streak.png) -> pure black arcs, no coloured fringe.
+// Put crit_black_streak.png in the same folder as Lightning_Bolt.png.
+material crit_black_streak
+{
+	technique
+	{
+		pass
+		{
+			vertex_program_ref Basic_Coloured_Texture_VP {}
+			fragment_program_ref Basic_Texture_FP {}
+
+			lighting off
+			scene_blend zero one_minus_src_colour
+			depth_check on
+			depth_write off
+
+			texture_unit crit_black_streak.png
+			{
+				texture_alias crit_black_streak.png
+				texture crit_black_streak.png
+				tex_address_mode clamp
+			}
+		}
+	}
+}
+
+// Own copies of Kenshi's additive lightning materials (same textures), so the red layers
+// do not depend on Kenshi's material names.
+material crit_red_lightning
+{
+	technique
+	{
+		pass
+		{
+			vertex_program_ref Basic_Coloured_Texture_VP {}
+			fragment_program_ref Basic_Texture_FP {}
+
+			lighting off
+			scene_blend add
+			depth_write off
+
+			texture_unit lightning.dds
+			{
+				texture_alias lightning.dds
+				texture lightning.dds
+			}
+		}
+	}
+}
+
+material crit_red_flare
+{
+	technique
+	{
+		pass
+		{
+			vertex_program_ref Basic_Coloured_Texture_VP {}
+			fragment_program_ref Basic_Texture_FP {}
+
+			lighting off
+			scene_blend add
+			depth_write off
+
+			texture_unit lightning2.dds
+			{
+				texture_alias lightning2.dds
+				texture lightning2.dds
+			}
+		}
+	}
+}

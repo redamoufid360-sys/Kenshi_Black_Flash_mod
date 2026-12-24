@@ -1,0 +1,435 @@
+system black_flash
+{
+    category                                    kenshi_particles
+
+    // --- 1a. BLACK arcs: one technique per arc, so Align never joins two arcs ---
+    // Arc length/direction = "end". Swap material to crit_black_streakor crit_black_lightning2 to test other textures.
+    technique black_arc1
+    {
+        material                                crit_black_streak
+        renderer                                Billboard
+        {
+            billboard_type                      oriented_shape
+            billboard_origin                    bottom_center
+        }
+        emitter                                 Line
+        {
+            emission_rate                       6
+            time_to_live                        0.25
+            all_particle_dimensions             4
+            direction                           0 0 0
+            end                                 15 8 0
+            min_increment                       2
+            max_increment                       4
+            max_deviation                       2
+            force_emission                      true
+        }
+        affector                                Align
+        {
+            resize                              true
+        }
+        affector                                Colour
+        {
+            time_colour                         0     1 1 1 1
+            time_colour                         0.2   1 1 1 1
+            time_colour                         0.22  0 0 0 0
+            time_colour                         0.35  0 0 0 0
+            time_colour                         0.37  1 1 1 1
+            time_colour                         0.7   0.7 0.7 0.7 1
+            time_colour                         1     0 0 0 0
+            colour_operation                    multiply
+        }
+    }
+
+    technique black_arc2
+    {
+        material                                crit_black_streak
+        renderer                                Billboard
+        {
+            billboard_type                      oriented_shape
+            billboard_origin                    bottom_center
+        }
+        emitter                                 Line
+        {
+            emission_rate                       6
+            time_to_live                        0.25
+            all_particle_dimensions             4
+            direction                           0 0 0
+            end                                 -14 10 3
+            min_increment                       2
+            max_increment                       4
+            max_deviation                       2
+            force_emission                      true
+        }
+        affector                                Align
+        {
+            resize                              true
+        }
+        affector                                Colour
+        {
+            time_colour                         0     1 1 1 1
+            time_colour                         0.2   1 1 1 1
+            time_colour                         0.22  0 0 0 0
+            time_colour                         0.35  0 0 0 0
+            time_colour                         0.37  1 1 1 1
+            time_colour                         0.7   0.7 0.7 0.7 1
+            time_colour                         1     0 0 0 0
+            colour_operation                    multiply
+        }
+    }
+
+    technique black_arc3
+    {
+        material                                crit_black_streak
+        renderer                                Billboard
+        {
+            billboard_type                      oriented_shape
+            billboard_origin                    bottom_center
+        }
+        emitter                                 Line
+        {
+            emission_rate                       6
+            time_to_live                        0.25
+            all_particle_dimensions             4
+            direction                           0 0 0
+            end                                 3 9 15
+            min_increment                       2
+            max_increment                       4
+            max_deviation                       2
+            force_emission                      true
+        }
+        affector                                Align
+        {
+            resize                              true
+        }
+        affector                                Colour
+        {
+            time_colour                         0     1 1 1 1
+            time_colour                         0.2   1 1 1 1
+            time_colour                         0.22  0 0 0 0
+            time_colour                         0.35  0 0 0 0
+            time_colour                         0.37  1 1 1 1
+            time_colour                         0.7   0.7 0.7 0.7 1
+            time_colour                         1     0 0 0 0
+            colour_operation                    multiply
+        }
+    }
+
+    technique black_arc4
+    {
+        material                                crit_black_streak
+        renderer                                Billboard
+        {
+            billboard_type                      oriented_shape
+            billboard_origin                    bottom_center
+        }
+        emitter                                 Line
+        {
+            emission_rate                       6
+            time_to_live                        0.25
+            all_particle_dimensions             4
+            direction                           0 0 0
+            end                                 -3 4 -14
+            min_increment                       2
+            max_increment                       4
+            max_deviation                       2
+            force_emission                      true
+        }
+        affector                                Align
+        {
+            resize                              true
+        }
+        affector                                Colour
+        {
+            time_colour                         0     1 1 1 1
+            time_colour                         0.2   1 1 1 1
+            time_colour                         0.22  0 0 0 0
+            time_colour                         0.35  0 0 0 0
+            time_colour                         0.37  1 1 1 1
+            time_colour                         0.7   0.7 0.7 0.7 1
+            time_colour                         1     0 0 0 0
+            colour_operation                    multiply
+        }
+    }
+
+    // --- 1b. Thin RED arcs on top, same directions ---
+    technique red_arc1
+    {
+        material                                crit_red_lightning
+        renderer                                Billboard
+        {
+            billboard_type                      oriented_shape
+            billboard_origin                    bottom_center
+        }
+        emitter                                 Line
+        {
+            emission_rate                       6
+            time_to_live                        0.25
+            all_particle_dimensions             1.5
+            direction                           0 0 0
+            end                                 15 8 0
+            min_increment                       2
+            max_increment                       4
+            max_deviation                       2
+            force_emission                      true
+        }
+        affector                                Align
+        {
+            resize                              true
+        }
+        affector                                Colour
+        {
+            time_colour                         0     1 0.15 0.1 1
+            time_colour                         0.2   1 0.15 0.1 1
+            time_colour                         0.22  0 0 0 0
+            time_colour                         0.35  0 0 0 0
+            time_colour                         0.37  0.9 0.05 0.05 1
+            time_colour                         0.7   0.5 0 0 1
+            time_colour                         1     0 0 0 0
+            colour_operation                    multiply
+        }
+    }
+
+    technique red_arc2
+    {
+        material                                crit_red_lightning
+        renderer                                Billboard
+        {
+            billboard_type                      oriented_shape
+            billboard_origin                    bottom_center
+        }
+        emitter                                 Line
+        {
+            emission_rate                       6
+            time_to_live                        0.25
+            all_particle_dimensions             1.5
+            direction                           0 0 0
+            end                                 -14 10 3
+            min_increment                       2
+            max_increment                       4
+            max_deviation                       2
+            force_emission                      true
+        }
+        affector                                Align
+        {
+            resize                              true
+        }
+        affector                                Colour
+        {
+            time_colour                         0     1 0.15 0.1 1
+            time_colour                         0.2   1 0.15 0.1 1
+            time_colour                         0.22  0 0 0 0
+            time_colour                         0.35  0 0 0 0
+            time_colour                         0.37  0.9 0.05 0.05 1
+            time_colour                         0.7   0.5 0 0 1
+            time_colour                         1     0 0 0 0
+            colour_operation                    multiply
+        }
+    }
+
+    technique red_arc3
+    {
+        material                                crit_red_lightning
+        renderer                                Billboard
+        {
+            billboard_type                      oriented_shape
+            billboard_origin                    bottom_center
+        }
+        emitter                                 Line
+        {
+            emission_rate                       6
+            time_to_live                        0.25
+            all_particle_dimensions             1.5
+            direction                           0 0 0
+            end                                 3 9 15
+            min_increment                       2
+            max_increment                       4
+            max_deviation                       2
+            force_emission                      true
+        }
+        affector                                Align
+        {
+            resize                              true
+        }
+        affector                                Colour
+        {
+            time_colour                         0     1 0.15 0.1 1
+            time_colour                         0.2   1 0.15 0.1 1
+            time_colour                         0.22  0 0 0 0
+            time_colour                         0.35  0 0 0 0
+            time_colour                         0.37  0.9 0.05 0.05 1
+            time_colour                         0.7   0.5 0 0 1
+            time_colour                         1     0 0 0 0
+            colour_operation                    multiply
+        }
+    }
+
+    technique red_arc4
+    {
+        material                                crit_red_lightning
+        renderer                                Billboard
+        {
+            billboard_type                      oriented_shape
+            billboard_origin                    bottom_center
+        }
+        emitter                                 Line
+        {
+            emission_rate                       6
+            time_to_live                        0.25
+            all_particle_dimensions             1.5
+            direction                           0 0 0
+            end                                 -3 4 -14
+            min_increment                       2
+            max_increment                       4
+            max_deviation                       2
+            force_emission                      true
+        }
+        affector                                Align
+        {
+            resize                              true
+        }
+        affector                                Colour
+        {
+            time_colour                         0     1 0.15 0.1 1
+            time_colour                         0.2   1 0.15 0.1 1
+            time_colour                         0.22  0 0 0 0
+            time_colour                         0.35  0 0 0 0
+            time_colour                         0.37  0.9 0.05 0.05 1
+            time_colour                         0.7   0.5 0 0 1
+            time_colour                         1     0 0 0 0
+            colour_operation                    multiply
+        }
+    }
+
+    // --- 2. Red impact flare ---
+    technique flare
+    {
+        material                                crit_red_flare
+        renderer                                Billboard
+        {
+            billboard_rotation_type             vertex
+        }
+        emitter                                 Point flare_emitter
+        {
+            emission_rate                       2
+            angle                               0
+            time_to_live                        dyn_random
+            {
+                min                             0.12
+                max                             0.2
+            }
+            velocity                            0
+            all_particle_dimensions             dyn_random
+            {
+                min                             15
+                max                             25
+            }
+            force_emission                      true
+        }
+        affector                                Colour flare_colour
+        {
+            time_colour                         0     1 0.3 0.2 1
+            time_colour                         0.3   1 0.05 0.05 1
+            time_colour                         1     0 0 0 0
+            colour_operation                    multiply
+        }
+        affector                                TextureRotator flare_spin
+        {
+            rotation                            dyn_random
+            {
+                min                             0
+                max                             360
+            }
+            rotation_speed                      0
+        }
+        affector                                Scale flare_grow
+        {
+            xyz_scale                           60
+        }
+    }
+
+    // --- 3. True black flecks (alpha-blended smoke material) ---
+    technique black_flecks
+    {
+        material                                kenshi_smoke1
+        renderer                                Billboard
+        {
+        }
+        emitter                                 Point fleck_burst
+        {
+            emission_rate                       30
+            angle                               180
+            time_to_live                        dyn_random
+            {
+                min                             0.2
+                max                             0.4
+            }
+            velocity                            dyn_random
+            {
+                min                             15
+                max                             35
+            }
+            all_particle_dimensions             dyn_random
+            {
+                min                             1.5
+                max                             3
+            }
+            force_emission                      true
+        }
+        affector                                Colour fleck_colour
+        {
+            time_colour                         0     0 0 0 1
+            time_colour                         0.7   0 0 0 0.8
+            time_colour                         1     0 0 0 0
+        }
+        affector                                LinearForce fleck_gravity
+        {
+            force_vector                        0 -30 0
+        }
+        observer                                OnClear
+        {
+            observe_interval                    0.2
+            handler                             DoStopSystem
+            {
+            }
+        }
+    }
+
+    // --- 4. Red sparks (from crit_sparks) ---
+    technique red_sparks
+    {
+        material                                kenshi_dustparticle2
+        renderer                                Billboard
+        {
+        }
+        emitter                                 Point spark_burst
+        {
+            emission_rate                       50
+            angle                               180
+            time_to_live                        dyn_random
+            {
+                min                             0.1
+                max                             0.3
+            }
+            velocity                            dyn_random
+            {
+                min                             25
+                max                             50
+            }
+            all_particle_dimensions             0.6
+            force_emission                      true
+        }
+        affector                                Colour spark_colour
+        {
+            time_colour                         0     1 0.9 0.8 1
+            time_colour                         0.15  1 0.2 0.05 1
+            time_colour                         0.6   0.5 0 0 1
+            time_colour                         1     0 0 0 0
+        }
+        affector                                LinearForce spark_gravity
+        {
+            force_vector                        0 -50 0
+        }
+    }
+}
+
